@@ -12,5 +12,12 @@
     "d": "2026-12-01",
     "t": "imp",
     "x": "Das Veröffentlichen von Einträgen benötigt jetzt eine Anmeldung per Token."
+  },
+  {
+    "id": 1796128183939,
+    "v": "Test",
+    "d": "2026-06-01",
+    "t": "new",
+    "x": "Test"
   }
 ]

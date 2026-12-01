@@ -1,1 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projekt Aeroflight – Wir bauen ein RC-Flugzeug</title>
+<style>
+:root{--bg:#f6f9fc;--card:#fff;--text:#14212e;--muted:#5a6b7b;--accent:#e8590c;--sky:#1c7ed6;--line:#dbe4ec;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1720;--card:#18232f;--text:#e8eef4;--muted:#9fb0c0;--accent:#ff8c42;--sky:#5aa9f0;--line:#2a3a4a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1720;--card:#18232f;--text:#e8eef4;--muted:#9fb0c0;--accent:#ff8c42;--sky:#5aa9f0;--line:#2a3a4a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(160deg,#1c7ed6,#0b3d6e);color:#fff;text-align:center;padding:56px 20px 48px}
+header svg{width:min(320px,80%);height:auto}
+header h1{margin:12px 0 6px;font-size:clamp(2rem,6vw,3rem)}
+header p{margin:0 auto;max-width:560px;opacity:.92}
+nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:12px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+nav a{color:var(--text);text-decoration:none;padding:6px 12px;border-radius:99px;font-size:.9rem}
+nav a:hover{background:var(--line)}
+main{max-width:900px;margin:0 auto;padding:12px 20px 60px}
+section{margin-top:44px}
+h2{font-size:1.6rem;margin:0 0 16px;border-left:5px solid var(--accent);padding-left:12px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{margin:0 0 6px;font-size:1.05rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.big{font-size:1.7rem;font-weight:700;color:var(--sky)}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:3px solid var(--line)}
+.tl li{position:relative;margin-bottom:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.tl li::before{content:"";position:absolute;left:-33px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.tl b{color:var(--accent)}
+.tl span{display:block;color:var(--muted);font-size:.95rem}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--line)}
+.bar{height:14px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 16px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.checks label{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.checks input{width:20px;height:20px;accent-color:var(--accent)}
+.gal{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.ph{aspect-ratio:4/3;border:2px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center;padding:8px;font-size:.9rem}
+footer{text-align:center;color:var(--muted);padding:24px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 320 120" aria-hidden="true"><g fill="#fff"><ellipse cx="160" cy="60" rx="110" ry="9"/><path d="M150 58 L110 18 L128 18 L178 58Z"/><path d="M150 62 L110 102 L128 102 L178 62Z"/><path d="M262 56 L290 30 L300 30 L284 58Z"/><path d="M262 64 L282 82 L270 82 L252 64Z" opacity=".8"/><circle cx="52" cy="60" r="6" fill="#ffd43b"/></g></svg>
+<h1>Projekt Aeroflight</h1>
+<p>Wir bauen ein kleines ferngesteuertes Flugzeug – von der ersten Skizze bis zum Jungfernflug.</p>
+</header>
+<nav><a href="#idee">Idee</a><a href="#daten">Technik</a><a href="#bau">Bauphasen</a><a href="#material">Material</a><a href="#fortschritt">Fortschritt</a><a href="#galerie">Galerie</a></nav>
+<main>
+<section id="idee">
+<h2>Unsere Projektidee</h2>
+<p>Wie kann etwas so Leichtes fliegen? Das wollen wir herausfinden, indem wir selbst ein kleines RC-Flugzeug konstruieren, bauen und testen. Dabei lernen wir Aerodynamik, Elektronik und Teamarbeit kennen.</p>
+<div class="grid">
+<div class="card"><h3>Ziel</h3><p>Ein stabiles Flugzeug, das sicher startet, fliegt und landet.</p></div>
+<div class="card"><h3>Team</h3><p>Name 1, Name 2, Name 3 (hier eintragen)</p></div>
+<div class="card"><h3>Betreuung</h3><p>Frau/Herr Mustermann, Fach Physik/Technik</p></div>
+</div>
+</section>
 
+<section id="daten">
+<h2>Technische Daten</h2>
+<div class="grid">
+<div class="card"><div class="big">80 cm</div><p>Spannweite</p></div>
+<div class="card"><div class="big">~250 g</div><p>Abfluggewicht</p></div>
+<div class="card"><div class="big">3S</div><p>LiPo-Akku (11,1 V)</p></div>
+<div class="card"><div class="big">4 Kanäle</div><p>Gas, Höhe, Quer, Seite</p></div>
+</div>
+<p style="color:var(--muted)">Die Werte sind Beispiele – bitte an euer Modell anpassen.</p>
+</section>
+
+<section id="bau">
+<h2>Bauphasen</h2>
+<ol class="tl">
+<li><b>1. Planung</b><span>Recherche, Skizzen, Wahl des Modells und Materials.</span></li>
+<li><b>2. Rumpf &amp; Flügel</b><span>Zuschnitt aus Depron oder Balsaholz, Verkleben der Bauteile.</span></li>
+<li><b>3. Leitwerk</b><span>Höhen- und Seitenleitwerk mit Rudern bauen und anlenken.</span></li>
+<li><b>4. Elektronik</b><span>Motor, Regler, Servos und Empfänger einbauen und verkabeln.</span></li>
+<li><b>5. Schwerpunkt &amp; Test</b><span>Schwerpunkt ausmessen, Reichweiten- und Funktionstest am Boden.</span></li>
+<li><b>6. Jungfernflug</b><span>Erster Start auf einer freien Wiese, Auswertung und Feintrimmung.</span></li>
+</ol>
+</section>
+
+<section id="material">
+<h2>Materialliste</h2>
+<div class="wrap"><table>
+<tr><th>Teil</th><th>Menge</th><th>Zweck</th></tr>
+<tr><td>Depron-Platte 6 mm</td><td>2</td><td>Rumpf, Flügel, Leitwerk</td></tr>
+<tr><td>Brushless-Motor</td><td>1</td><td>Antrieb</td></tr>
+<tr><td>Regler (ESC) 20 A</td><td>1</td><td>Motorsteuerung</td></tr>
+<tr><td>Servos 9 g</td><td>3</td><td>Ruder</td></tr>
+<tr><td>Empfänger + Sender</td><td>1</td><td>Fernsteuerung</td></tr>
+<tr><td>LiPo-Akku 3S</td><td>1</td><td>Stromversorgung</td></tr>
+<tr><td>Propeller</td><td>2</td><td>Schub (plus Ersatz)</td></tr>
+</table></div>
+</section>
+
+<section id="fortschritt">
+<h2>Projektfortschritt</h2>
+<div class="bar"><i id="fill"></i></div>
+<p id="pct" style="margin:-8px 0 12px;color:var(--muted)"></p>
+<div class="checks" id="checks"></div>
+</section>
+
+<section id="galerie">
+<h2>Galerie</h2>
+<div class="gal">
+<div class="ph">Foto: Bauplan</div><div class="ph">Foto: Rumpf</div><div class="ph">Foto: Elektronik</div><div class="ph">Foto: Jungfernflug</div>
+</div>
+</section>
+</main>
+<footer>Schulprojekt · Klasse ___ · Schuljahr 2026/27</footer>
+<script>
+const steps=["Planung abgeschlossen","Rumpf gebaut","Flügel gebaut","Leitwerk gebaut","Elektronik eingebaut","Schwerpunkt eingestellt","Funktionstest bestanden","Jungfernflug"];
+let saved=[];
+try{saved=JSON.parse(localStorage.getItem("rcsteps")||"[]")}catch(e){}
+const box=document.getElementById("checks");
+function update(){
+  const n=box.querySelectorAll("input:checked").length;
+  document.getElementById("fill").style.width=(n/steps.length*100)+"%";
+  document.getElementById("pct").textContent=n+" von "+steps.length+" Schritten erledigt";
+  try{localStorage.setItem("rcsteps",JSON.stringify([...box.querySelectorAll("input")].map(i=>i.checked)))}catch(e){}
+}
+steps.forEach((s,i)=>{
+  const l=document.createElement("label");
+  l.innerHTML='<input type="checkbox"> '+s;
+  const c=l.querySelector("input");
+  c.checked=!!saved[i];
+  c.addEventListener("change",update);
+  box.appendChild(l);
+});
+update();
+</script>
+</body>
+</html>

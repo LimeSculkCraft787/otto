@@ -150,7 +150,7 @@ steps.forEach((s,i)=>{
 update();
 
 (function(){
-  const data=[["Flug 1",0],["Flug 2",0],["Flug 3",0],["Flug 4",0],["Flug 5",0],["Flug 6",0]];
+  const data=[["Flug 1",1],["Flug 2",2],["Flug 3",3],["Flug 4",4],["Flug 5",5],["Flug 6",6]];
   const svg=document.getElementById("chart"),NS="http://www.w3.org/2000/svg";
   const W=600,H=300,L=48,R=20,T=24,B=44;
   const max=Math.ceil(Math.max(...data.map(d=>d[1]))/5)*5;

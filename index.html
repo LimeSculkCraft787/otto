@@ -43,6 +43,11 @@ th{background:var(--line)}
 .gal{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
 .ph{aspect-ratio:4/3;border:2px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center;padding:8px;font-size:.9rem}
 footer{text-align:center;color:var(--muted);padding:24px;border-top:1px solid var(--line)}
+#chart{width:100%;height:auto}
+#chart .g{stroke:var(--line)}
+#chart .t{fill:var(--muted);font-size:15px}
+#chart .ln{fill:none;stroke:var(--accent);stroke-width:3}
+#chart .dot{fill:var(--accent);stroke:var(--card);stroke-width:2}
 </style>
 </head>
 <body>
@@ -51,7 +56,7 @@ footer{text-align:center;color:var(--muted);padding:24px;border-top:1px solid va
 <h1>Projekt Otto</h1>
 <p>Wir bauen ein kleines ferngesteuertes Flugzeug – von der ersten Skizze bis zum Jungfernflug.</p>
 </header>
-<nav><a href="#idee">Idee</a><a href="#daten">Technik</a><a href="#bau">Bauphasen</a><a href="#material">Material</a><a href="#fortschritt">Fortschritt</a><a href="#galerie">Galerie</a><a href="changelog">Changelog</a></nav>
+<nav><a href="#idee">Idee</a><a href="#daten">Technik</a><a href="#bau">Bauphasen</a><a href="#material">Material</a><a href="#fortschritt">Fortschritt</a><a href="#gleitflug">Gleitflug</a><a href="#galerie">Galerie</a><a href="changelog">Changelog</a></nav>
 <main>
 <section id="idee">
 <h2>Unsere Projektidee</h2>
@@ -107,6 +112,14 @@ footer{text-align:center;color:var(--muted);padding:24px;border-top:1px solid va
 <div class="checks" id="checks"></div>
 </section>
 
+<section id="gleitflug">
+<h2>Gleitflug-Fortschritt</h2>
+<div class="card">
+<svg id="chart" viewBox="0 0 600 300" role="img" aria-label="Gleitweite pro Testflug"></svg>
+<p style="margin:8px 0 0;color:var(--muted);font-size:.9rem">Gleitweite pro Testflug in Metern</p>
+</div>
+</section>
+
 <section id="galerie">
 <h2>Galerie</h2>
 <div class="gal">
@@ -135,6 +148,26 @@ steps.forEach((s,i)=>{
   box.appendChild(l);
 });
 update();
+
+(function(){
+  const data=[["Flug 1",6],["Flug 2",9],["Flug 3",12],["Flug 4",11],["Flug 5",17],["Flug 6",21]];
+  const svg=document.getElementById("chart"),NS="http://www.w3.org/2000/svg";
+  const W=600,H=300,L=48,R=20,T=24,B=44;
+  const max=Math.ceil(Math.max(...data.map(d=>d[1]))/5)*5;
+  const x=i=>L+i*(W-L-R)/(data.length-1||1);
+  const y=v=>H-B-v/max*(H-T-B);
+  const el=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e)};
+  for(let v=0;v<=max;v+=max/5){
+    el("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),class:"g"});
+    el("text",{x:L-8,y:y(v)+5,"text-anchor":"end",class:"t"},v);
+  }
+  el("polyline",{points:data.map((d,i)=>x(i)+","+y(d[1])).join(" "),class:"ln"});
+  data.forEach((d,i)=>{
+    el("circle",{cx:x(i),cy:y(d[1]),r:6,class:"dot"});
+    el("text",{x:x(i),y:y(d[1])-12,"text-anchor":"middle",class:"t"},d[1]+" m");
+    el("text",{x:x(i),y:H-14,"text-anchor":"middle",class:"t"},d[0]);
+  });
+})();
 </script>
 </body>
 </html>

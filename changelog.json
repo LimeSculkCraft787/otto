@@ -7,13 +7,6 @@
     "x": "Die Changelogs werden nun global angezeigt."
   },
   {
-    "id": 1796128167569,
-    "v": "Changelog Website v1.3",
-    "d": "2026-12-01",
-    "t": "imp",
-    "x": "Das Veröffentlichen von Einträgen benötigt jetzt eine Anmeldung per Token."
-  },
-  {
     "id": 1796130451631,
     "v": "Changelog Website v1.0",
     "d": "2026-12-01",

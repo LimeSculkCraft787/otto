@@ -26,5 +26,12 @@
     "d": "2026-12-01",
     "t": "imp",
     "x": "Die Changelogs werden nun global angezeigt, nicht nur Client-Side. Außerdem benötigt das Veröffentlichen von Einträgen jetzt eine Anmeldung per Token."
+  },
+  {
+    "id": 1796154757878,
+    "v": "Hauptwebsite v1.1",
+    "d": "2026-12-01",
+    "t": "new",
+    "x": "Gleitflug-Diagramm eingebaut. **ACHTUNG**: Momentan noch Beispielwerte."
   }
 ]

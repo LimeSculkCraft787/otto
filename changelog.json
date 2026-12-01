@@ -12,5 +12,12 @@
     "d": "2026-12-01",
     "t": "imp",
     "x": "Das Veröffentlichen von Einträgen benötigt jetzt eine Anmeldung per Token."
+  },
+  {
+    "id": 1796128375046,
+    "v": "Changelog Website v1.0",
+    "d": "2026-11-30",
+    "t": "new",
+    "x": "1 Dec | Initial Release"
   }
 ]

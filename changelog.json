@@ -1,16 +1,9 @@
 [
   {
-    "id": 2,
-    "v": "v0.2",
-    "d": "2026-11-24",
+    "id": 1796128079436,
+    "v": "Changelog Website v1.2",
+    "d": "2026-12-01",
     "t": "new",
-    "x": "Rumpf und Flügel zugeschnitten und verklebt."
-  },
-  {
-    "id": 1,
-    "v": "v0.1",
-    "d": "2026-11-17",
-    "t": "new",
-    "x": "Projekt gestartet: Bauplan und Materialliste erstellt."
+    "x": "Die Changelogs werden nun global angezeigt."
   }
 ]

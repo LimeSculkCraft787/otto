@@ -9,7 +9,6 @@
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1720;--card:#18232f;--text:#e8eef4;--muted:#9fb0c0;--accent:#ff8c42;--sky:#5aa9f0;--line:#2a3a4a;--new:#51cf66;--imp:#5aa9f0;--fix:#ff8c42;--rem:#ff6b6b;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0f1720;--card:#18232f;--text:#e8eef4;--muted:#9fb0c0;--accent:#ff8c42;--sky:#5aa9f0;--line:#2a3a4a;--new:#51cf66;--imp:#5aa9f0;--fix:#ff8c42;--rem:#ff6b6b;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
 header{background:linear-gradient(160deg,#1c7ed6,#0b3d6e);color:#fff;text-align:center;padding:44px 20px 36px}
@@ -20,14 +19,14 @@ section{margin-top:36px}
 h2{font-size:1.5rem;margin:0 0 14px;border-left:5px solid var(--accent);padding-left:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 form{display:grid;gap:12px;grid-template-columns:1fr 1fr}
-form .full{grid-column:1/-1}
+.full{grid-column:1/-1}
 label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
 input,select,textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
 textarea{min-height:90px;resize:vertical}
 button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 16px;background:var(--accent);color:#fff;font-weight:600}
+button:disabled{opacity:.6;cursor:wait}
 button.ghost{background:var(--line);color:var(--text);font-weight:500}
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.tools .sp{flex:1}
 .chip{padding:5px 12px;border-radius:99px;background:var(--line);color:var(--text);font-size:.9rem;font-weight:500}
 .chip.on{background:var(--sky);color:#fff}
 .tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:3px solid var(--line)}
@@ -40,8 +39,10 @@ button.ghost{background:var(--line);color:var(--text);font-weight:500}
 .txt{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .del{background:none;color:var(--muted);padding:2px 8px;font-weight:500;font-size:.85rem}
 .del.arm{background:var(--rem);color:#fff}
-.empty{color:var(--muted);text-align:center;padding:20px}
-#msg{color:var(--muted);font-size:.9rem;min-height:1.4em}
+.empty{color:var(--muted);text-align:center}
+.note{color:var(--muted);font-size:.9rem}
+#msg{min-height:1.5em;font-size:.95rem}
+.err{color:var(--rem)}
 footer{text-align:center;color:var(--muted);padding:24px;border-top:1px solid var(--line)}
 @media (max-width:520px){form{grid-template-columns:1fr}}
 </style>
@@ -53,91 +54,112 @@ footer{text-align:center;color:var(--muted);padding:24px;border-top:1px solid va
 </header>
 <main>
 <section>
-<h2>Neuer Eintrag</h2>
-<div class="card">
+<h2>Einträge</h2>
+<div class="tools" id="filters"></div>
+<ul class="tl" id="list"></ul>
+<div id="msg" class="note">Lade Einträge …</div>
+</section>
+
+<section>
+<h2>Bearbeiten</h2>
+<div class="card" id="login">
+<label for="tok">GitHub-Token (nur für Personen mit Schreibzugriff)</label>
+<input id="tok" type="password" autocomplete="off" placeholder="github_pat_…">
+<p class="note">Das Token wird nur in deinem Browser gespeichert und nie in der Seite abgelegt. Erstelle es als „Fine-grained token“ nur für das Repository <b>otto</b> mit der Berechtigung „Contents: Read and write“.</p>
+<button id="in">Anmelden</button>
+</div>
+<div class="card" id="editor" hidden>
 <form id="f">
 <div><label for="v">Version / Titel</label><input id="v" required maxlength="40" placeholder="z. B. v0.3"></div>
 <div><label for="d">Datum</label><input id="d" type="date" required></div>
 <div class="full"><label for="t">Art der Änderung</label>
 <select id="t"><option value="new">Neu</option><option value="imp">Verbessert</option><option value="fix">Behoben</option><option value="rem">Entfernt</option></select></div>
 <div class="full"><label for="x">Beschreibung</label><textarea id="x" required maxlength="1000" placeholder="Was wurde geändert?"></textarea></div>
-<div class="full"><button type="submit">Eintrag speichern</button></div>
+<div class="full tools"><button type="submit" id="save">Eintrag veröffentlichen</button><button type="button" class="ghost" id="out">Abmelden</button></div>
 </form>
+<p class="note">Neue Einträge erscheinen für alle Besucher nach ein bis zwei Minuten, sobald GitHub Pages die Seite aktualisiert hat.</p>
 </div>
-</section>
-
-<section>
-<h2>Einträge</h2>
-<div class="tools" id="filters"></div>
-<ul class="tl" id="list"></ul>
-<div class="tools">
-<button class="ghost" id="md">Als Markdown kopieren</button>
-<button class="ghost" id="exp">Export (JSON)</button>
-<button class="ghost" id="imp">Import</button>
-<input type="file" id="file" accept="application/json" hidden>
-</div>
-<div id="msg"></div>
-<textarea id="out" readonly hidden style="min-height:160px"></textarea>
-<p style="color:var(--muted);font-size:.9rem">Die Einträge werden nur in diesem Browser gespeichert. Mit Export und Import kannst du sie sichern oder auf ein anderes Gerät mitnehmen.</p>
 </section>
 </main>
-<footer>Schulprojekt · LK Technik · Schuljahr 2026/27</footer>
+<footer>Schulprojekt · Klasse ___ · Schuljahr 2026/27</footer>
 <script>
+const OWNER="LimeSculkCraft787",REPO="otto",PATH="changelog.json";
+const API="https://api.github.com/repos/"+OWNER+"/"+REPO;
 const TYPES={new:"Neu",imp:"Verbessert",fix:"Behoben",rem:"Entfernt"};
-const KEY="aeroflight-changelog";
-let items=[],filter="all",armed=null;
-try{items=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){}
-if(!Array.isArray(items))items=[];
-if(!items.length){items=[
-{id:1,v:"v0.2",d:"2026-11-24",t:"new",x:"Rumpf und Flügel zugeschnitten und verklebt."},
-{id:2,v:"v0.1",d:"2026-11-17",t:"new",x:"Projekt gestartet: Bauplan und Materialliste erstellt."}]}
 const $=id=>document.getElementById(id);
-const msg=t=>{$("msg").textContent=t};
-function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){msg("Speichern im Browser nicht möglich – bitte Export nutzen.")}}
+let items=[],filter="all",armed=null,token="";
+try{token=localStorage.getItem("gh-token")||""}catch(e){}
+const msg=(t,e)=>{const m=$("msg");m.textContent=t;m.className=e?"err":"note"};
+const hdr=()=>({"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json"});
+const enc=s=>{let r="";new TextEncoder().encode(s).forEach(c=>r+=String.fromCharCode(c));return btoa(r)};
+const fmt=d=>{const p=String(d).split("-");return p.length===3?p[2]+"."+p[1]+"."+p[0]:d};
 $("d").value=new Date().toISOString().slice(0,10);
-function fmt(d){const p=d.split("-");return p.length===3?p[2]+"."+p[1]+"."+p[0]:d}
+
+async function commit(list,message){
+  const url=API+"/contents/"+PATH;
+  const g=await fetch(url,{headers:hdr(),cache:"no-store"});
+  if(g.status===401||g.status===403)throw new Error("Token ungültig oder ohne Berechtigung.");
+  let sha;
+  if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw new Error("GitHub-Fehler "+g.status);
+  const body={message,content:enc(JSON.stringify(list,null,2)+"\n")};
+  if(sha)body.sha=sha;
+  const p=await fetch(url,{method:"PUT",headers:{...hdr(),"Content-Type":"application/json"},body:JSON.stringify(body)});
+  if(!p.ok)throw new Error(p.status===401||p.status===403?"Keine Schreibrechte – Token prüfen.":p.status===409||p.status===422?"Konflikt – bitte Seite neu laden.":"GitHub-Fehler "+p.status);
+}
+function ui(){$("login").hidden=!!token;$("editor").hidden=!token;render()}
 function render(){
   const fb=$("filters");fb.innerHTML="";
   [["all","Alle"],...Object.entries(TYPES)].forEach(([k,n])=>{
     const b=document.createElement("button");b.className="chip"+(filter===k?" on":"");b.textContent=n;
     b.onclick=()=>{filter=k;render()};fb.appendChild(b)});
   const ul=$("list");ul.innerHTML="";
-  const sh=items.filter(i=>filter==="all"||i.t===filter).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);
-  if(!sh.length){ul.outerHTML='<ul class="tl" id="list"><li class="empty" style="--c:var(--line)">Keine Einträge vorhanden.</li></ul>';return}
+  const sh=items.filter(i=>filter==="all"||i.t===filter).sort((a,b)=>String(b.d).localeCompare(String(a.d))||b.id-a.id);
+  if(!sh.length){const li=document.createElement("li");li.className="empty";li.style.setProperty("--c","var(--line)");li.textContent="Keine Einträge vorhanden.";ul.appendChild(li);return}
   sh.forEach(i=>{
     const li=document.createElement("li");li.style.setProperty("--c","var(--"+i.t+")");
     const top=document.createElement("div");top.className="top";
     const v=document.createElement("span");v.className="ver";v.textContent=i.v;
     const b=document.createElement("span");b.className="badge";b.textContent=TYPES[i.t]||i.t;
     const d=document.createElement("span");d.className="date";d.textContent=fmt(i.d);
-    const x=document.createElement("button");x.className="del"+(armed===i.id?" arm":"");x.textContent=armed===i.id?"Wirklich löschen?":"Löschen";
-    x.onclick=()=>{if(armed===i.id){items=items.filter(o=>o.id!==i.id);armed=null;save()}else armed=i.id;render()};
-    top.append(v,b,d,x);
+    top.append(v,b,d);
+    if(token){
+      const x=document.createElement("button");x.className="del"+(armed===i.id?" arm":"");
+      x.textContent=armed===i.id?"Wirklich löschen?":"Löschen";
+      x.onclick=async()=>{
+        if(armed!==i.id){armed=i.id;render();return}
+        armed=null;const old=items;items=items.filter(o=>o.id!==i.id);render();msg("Speichere …");
+        try{await commit(items,"Changelog: "+i.v+" gelöscht");msg("Gelöscht.")}
+        catch(e){items=old;render();msg(e.message,1)}};
+      top.appendChild(x)}
     const p=document.createElement("p");p.className="txt";p.textContent=i.x;
     li.append(top,p);ul.appendChild(li)});
 }
-$("f").addEventListener("submit",e=>{
+$("in").onclick=async()=>{
+  const t=$("tok").value.trim();if(!t)return;
+  msg("Prüfe Token …");
+  try{
+    const r=await fetch(API,{headers:{"Authorization":"Bearer "+t,"Accept":"application/vnd.github+json"}});
+    if(!r.ok)throw new Error("Token ungültig oder Repository nicht erreichbar.");
+    const j=await r.json();
+    if(!j.permissions||!j.permissions.push)throw new Error("Dieses Token hat keinen Schreibzugriff auf das Repository.");
+    token=t;try{localStorage.setItem("gh-token",t)}catch(e){}
+    $("tok").value="";msg("Angemeldet.");ui();
+  }catch(e){msg(e.message,1)}};
+$("out").onclick=()=>{token="";try{localStorage.removeItem("gh-token")}catch(e){}msg("Abgemeldet.");ui()};
+$("f").addEventListener("submit",async e=>{
   e.preventDefault();
-  items.push({id:Date.now(),v:$("v").value.trim(),d:$("d").value,t:$("t").value,x:$("x").value.trim()});
-  save();$("v").value="";$("x").value="";msg("Eintrag gespeichert.");render()});
-function show(text,label){const o=$("out");o.hidden=false;o.value=text;o.select();
-  let ok=false;try{ok=navigator.clipboard&&navigator.clipboard.writeText(text)}catch(e){}
-  msg(label+" – falls das Kopieren nicht klappt, den Text unten markieren und kopieren.")}
-$("md").onclick=()=>{
-  const s=[...items].sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);
-  show("# Changelog\n\n"+s.map(i=>"## "+i.v+" ("+fmt(i.d)+") – "+(TYPES[i.t]||i.t)+"\n\n"+i.x).join("\n\n"),"Markdown erstellt")};
-$("exp").onclick=()=>show(JSON.stringify(items,null,2),"Export erstellt");
-$("imp").onclick=()=>$("file").click();
-$("file").onchange=e=>{
-  const f=e.target.files[0];if(!f)return;
-  const r=new FileReader();
-  r.onload=()=>{try{const a=JSON.parse(r.result);
-    if(!Array.isArray(a))throw 0;
-    items=a.filter(o=>o&&o.v&&o.d&&TYPES[o.t]&&o.x).map((o,k)=>({id:Number(o.id)||Date.now()+k,v:String(o.v),d:String(o.d),t:o.t,x:String(o.x)}));
-    save();render();msg("Import erfolgreich: "+items.length+" Einträge.")}
-    catch(err){msg("Die Datei konnte nicht gelesen werden.")}};
-  r.readAsText(f)};
-render();
+  const item={id:Date.now(),v:$("v").value.trim(),d:$("d").value,t:$("t").value,x:$("x").value.trim()};
+  const old=items;items=[...items,item];$("save").disabled=true;msg("Veröffentliche …");
+  try{await commit(items,"Changelog: "+item.v);$("v").value="";$("x").value="";msg("Eintrag gespeichert.");render()}
+  catch(err){items=old;msg(err.message,1);render()}
+  $("save").disabled=false});
+(async()=>{
+  try{
+    const r=await fetch(PATH+"?t="+Date.now(),{cache:"no-store"});
+    if(!r.ok)throw 0;
+    const a=await r.json();items=Array.isArray(a)?a:[];msg("");
+  }catch(e){msg("Die Datei changelog.json konnte nicht geladen werden.",1)}
+  ui()})();
 </script>
 </body>
 </html>

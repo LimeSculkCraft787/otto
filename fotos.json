@@ -1,0 +1,27 @@
+[
+  {
+    "datei": "bilder/bauplan.jpg",
+    "caption": "Der erste Bauplan auf Papier",
+    "datum": "2026-11-17"
+  },
+  {
+    "datei": "bilder/rumpf-1.jpg",
+    "caption": "Der zugeschnittene Rumpf aus Depron",
+    "datum": "2026-11-24"
+  },
+  {
+    "datei": "bilder/fluegel.jpg",
+    "caption": "Die Flügel beim Verkleben",
+    "datum": "2026-12-01"
+  },
+  {
+    "datei": "bilder/elektronik.jpg",
+    "caption": "Motor, Regler und Servos vor dem Einbau",
+    "datum": "2026-12-08"
+  },
+  {
+    "datei": "bilder/testflug-1.jpg",
+    "caption": "Erster Gleittest auf der Wiese",
+    "datum": "2026-12-15"
+  }
+]

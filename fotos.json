@@ -8,20 +8,5 @@
     "datei": "bilder/body.png",
     "caption": "Der zugeschnittene Rumpf",
     "datum": "2026-12-04"
-  },
-  {
-    "datei": "bilder/fluegel.jpg",
-    "caption": "Die Flügel beim Verkleben",
-    "datum": "2026-12-01"
-  },
-  {
-    "datei": "bilder/elektronik.jpg",
-    "caption": "Motor, Regler und Servos vor dem Einbau",
-    "datum": "2026-12-08"
-  },
-  {
-    "datei": "bilder/testflug-1.jpg",
-    "caption": "Erster Gleittest auf der Wiese",
-    "datum": "2026-12-15"
   }
 ]

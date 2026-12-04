@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fotoarchiv – Projekt Aeroflight</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
+<style>
+:root{--bg:#f6f9fc;--card:#fff;--text:#14212e;--muted:#5a6b7b;--accent:#e8590c;--sky:#1c7ed6;--line:#dbe4ec;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1720;--card:#18232f;--text:#e8eef4;--muted:#9fb0c0;--accent:#ff8c42;--sky:#5aa9f0;--line:#2a3a4a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1720;--card:#18232f;--text:#e8eef4;--muted:#9fb0c0;--accent:#ff8c42;--sky:#5aa9f0;--line:#2a3a4a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(160deg,#1c7ed6,#0b3d6e);color:#fff;text-align:center;padding:44px 20px 36px}
+header h1{margin:0 0 6px;font-size:clamp(1.9rem,6vw,2.8rem)}
+header p{margin:0 auto;max-width:520px;opacity:.92}
+header a{color:#fff;font-weight:600}
+main{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+.gal{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+figure img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;cursor:zoom-in}
+figcaption{padding:10px 14px 12px;font-size:.95rem}
+figcaption small{display:block;color:var(--muted);margin-top:2px}
+.ph{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;color:var(--muted);border-bottom:2px dashed var(--line);font-size:.9rem}
+.note{color:var(--muted);text-align:center}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;z-index:10;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:78vh;border-radius:8px}
+#lb p{color:#fff;margin:12px 0 0;text-align:center;max-width:700px}
+footer{text-align:center;color:var(--muted);padding:24px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+<h1>Fotoarchiv</h1>
+<p>Alle Fotos vom Bau und von den Testflügen, die neuesten zuerst.</p>
+<p style="margin-top:14px"><a href="./">← Zur Projektseite</a></p>
+</header>
+<main>
+<div class="gal" id="gal"></div>
+<p class="note" id="msg">Lade Fotos …</p>
+</main>
+<div id="lb"><img id="lbi" alt=""><p id="lbc"></p></div>
+<footer>Schulprojekt · Klasse ___ · Schuljahr 2026/27</footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=d=>{const p=String(d).split("-");return p.length===3?p[2]+"."+p[1]+"."+p[0]:d};
+function open(f){$("lbi").src=f.datei;$("lbi").alt=f.caption;$("lbc").textContent=f.caption+" ("+fmt(f.datum)+")";$("lb").classList.add("on")}
+$("lb").onclick=()=>$("lb").classList.remove("on");
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("lb").classList.remove("on")});
+(async()=>{
+  try{
+    const r=await fetch("fotos.json?t="+Date.now(),{cache:"no-store"});
+    if(!r.ok)throw 0;
+    const a=await r.json();
+    if(!Array.isArray(a)||!a.length){$("msg").textContent="Noch keine Fotos vorhanden.";return}
+    a.sort((x,y)=>String(y.datum).localeCompare(String(x.datum)));
+    a.forEach(f=>{
+      const fig=document.createElement("figure");
+      const img=document.createElement("img");
+      img.src=f.datei;img.alt=f.caption;img.loading="lazy";
+      img.onclick=()=>open(f);
+      img.onerror=()=>{const p=document.createElement("div");p.className="ph";p.textContent="Bild fehlt: "+f.datei;img.replaceWith(p)};
+      const cap=document.createElement("figcaption");
+      cap.textContent=f.caption;
+      const d=document.createElement("small");d.textContent=fmt(f.datum);
+      cap.appendChild(d);
+      fig.append(img,cap);$("gal").appendChild(fig);
+    });
+    $("msg").textContent=a.length+" Fotos";
+  }catch(e){$("msg").textContent="Die Datei fotos.json konnte nicht geladen werden."}
+})();
+</script>
+</body>
+</html>

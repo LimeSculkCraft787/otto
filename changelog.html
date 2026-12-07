@@ -90,24 +90,31 @@ const API="https://api.github.com/repos/"+OWNER+"/"+REPO;
 const TYPES={new:"Neu",imp:"Verbessert",fix:"Behoben",rem:"Entfernt"};
 const $=id=>document.getElementById(id);
 let items=[],filter="all",armed=null,token="";
-try{token=localStorage.getItem("gh-token")||""}catch(e){}
+try{token=sessionStorage.getItem("gh-token")||""}catch(e){}
 const msg=(t,e)=>{const m=$("msg");m.textContent=t;m.className=e?"err":"note"};
 const hdr=()=>({"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json"});
 const enc=s=>{let r="";new TextEncoder().encode(s).forEach(c=>r+=String.fromCharCode(c));return btoa(r)};
 const fmt=d=>{const p=String(d).split("-");return p.length===3?p[2]+"."+p[1]+"."+p[0]:d};
 $("d").value=new Date().toISOString().slice(0,10);
 
-async function commit(list,message){
+async function commit(change,message){
   const url=API+"/contents/"+PATH;
   const g=await fetch(url,{headers:hdr(),cache:"no-store"});
   if(g.status===401||g.status===403)throw new Error("Token ungültig oder ohne Berechtigung.");
-  let sha;
-  if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw new Error("GitHub-Fehler "+g.status);
+  let sha,list=[];
+  if(g.ok){
+    const j=await g.json();sha=j.sha;
+    const bin=atob(j.content.replace(/\n/g,""));
+    list=JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))));
+  }else if(g.status!==404)throw new Error("GitHub-Fehler "+g.status);
+  list=change(Array.isArray(list)?list:[]);
   const body={message,content:enc(JSON.stringify(list,null,2)+"\n")};
   if(sha)body.sha=sha;
   const p=await fetch(url,{method:"PUT",headers:{...hdr(),"Content-Type":"application/json"},body:JSON.stringify(body)});
-  if(!p.ok)throw new Error(p.status===401||p.status===403?"Keine Schreibrechte – Token prüfen.":p.status===409||p.status===422?"Konflikt – bitte Seite neu laden.":"GitHub-Fehler "+p.status);
+  if(!p.ok)throw new Error(p.status===401||p.status===403?"Keine Schreibrechte – Token prüfen.":p.status===409||p.status===422?"Konflikt – bitte nochmal versuchen.":"GitHub-Fehler "+p.status);
+  return list;
 }
+  
 function ui(){$("login").hidden=!!token;$("editor").hidden=!token;render()}
 function render(){
   const fb=$("filters");fb.innerHTML="";
@@ -129,9 +136,9 @@ function render(){
       x.textContent=armed===i.id?"Wirklich löschen?":"Löschen";
       x.onclick=async()=>{
         if(armed!==i.id){armed=i.id;render();return}
-        armed=null;const old=items;items=items.filter(o=>o.id!==i.id);render();msg("Speichere …");
-        try{await commit(items,"Changelog: "+i.v+" gelöscht");msg("Gelöscht.")}
-        catch(e){items=old;render();msg(e.message,1)}};
+        armed=null;msg("Speichere …");
+        try{items=await commit(l=>l.filter(o=>o.id!==i.id),"Changelog: "+i.v+" gelöscht");render();msg("Gelöscht.")}
+        catch(e){msg(e.message,1)}};
       top.appendChild(x)}
     const p=document.createElement("p");p.className="txt";p.textContent=i.x;
     li.append(top,p);ul.appendChild(li)});
@@ -144,16 +151,16 @@ $("in").onclick=async()=>{
     if(!r.ok)throw new Error("Token ungültig oder Repository nicht erreichbar.");
     const j=await r.json();
     if(!j.permissions||!j.permissions.push)throw new Error("Dieses Token hat keinen Schreibzugriff auf das Repository.");
-    token=t;try{localStorage.setItem("gh-token",t)}catch(e){}
+    token=t;try{sessionStorage.setItem("gh-token",t)}catch(e){}
     $("tok").value="";msg("Angemeldet.");ui();
   }catch(e){msg(e.message,1)}};
-$("out").onclick=()=>{token="";try{localStorage.removeItem("gh-token")}catch(e){}msg("Abgemeldet.");ui()};
+$("out").onclick=()=>{token="";try{sessionStorage.removeItem("gh-token")}catch(e){}msg("Abgemeldet.");ui()};
 $("f").addEventListener("submit",async e=>{
   e.preventDefault();
   const item={id:Date.now(),v:$("v").value.trim(),d:$("d").value,t:$("t").value,x:$("x").value.trim()};
-  const old=items;items=[...items,item];$("save").disabled=true;msg("Veröffentliche …");
-  try{await commit(items,"Changelog: "+item.v);$("v").value="";$("x").value="";msg("Eintrag gespeichert.");render()}
-  catch(err){items=old;msg(err.message,1);render()}
+  $("save").disabled=true;msg("Veröffentliche …");
+  try{items=await commit(l=>[...l,item],"Changelog: "+item.v);$("v").value="";$("x").value="";msg("Eintrag gespeichert.");render()}
+  catch(err){msg(err.message,1)}
   $("save").disabled=false});
 (async()=>{
   try{

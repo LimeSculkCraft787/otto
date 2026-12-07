@@ -29,6 +29,47 @@ figcaption small{display:block;color:var(--muted);margin-top:2px}
 #lb img{max-width:100%;max-height:78vh;border-radius:8px}
 #lb p{color:#fff;margin:12px 0 0;text-align:center;max-width:700px}
 footer{text-align:center;color:var(--muted);padding:24px;border-top:1px solid var(--line)}
+
+/* Cleaner Look + sanfte Hover-Animationen */
+--ease:cubic-bezier(.22,1,.36,1);
+--shadow:0 1px 2px rgba(20,33,46,.06),0 4px 14px rgba(20,33,46,.06);
+--shadow-h:0 2px 4px rgba(20,33,46,.08),0 12px 28px rgba(20,33,46,.16)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);
+--shadow-h:0 2px 4px rgba(0,0,0,.35),0 12px 28px rgba(0,0,0,.5)}}
+
+body{line-height:1.7;-webkit-font-smoothing:antialiased}
+section{margin-top:56px;animation:rise .7s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+
+h2{border-left:0;padding-left:0;letter-spacing:-.01em;font-size:1.7rem}
+h2::after{content:"";display:block;width:44px;height:4px;border-radius:99px;background:var(--accent);margin-top:8px;transition:width .4s var(--ease)}
+section:hover h2::after{width:88px}
+
+nav{backdrop-filter:blur(10px);background:color-mix(in srgb,var(--card) 85%,transparent)}
+nav a{transition:background .25s,transform .25s var(--ease)}
+nav a:hover{background:var(--line);transform:translateY(-1px)}
+
+.card,.tl li,figure{position:relative;box-shadow:var(--shadow);transition:transform .5s var(--ease),box-shadow .5s var(--ease);will-change:transform}
+.grid .card:hover,.tl li:hover,figure:hover{transform:translateY(-4px);box-shadow:var(--shadow-h)}
+.grid .card::after,.tl li::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px}
+
+.gal figure{overflow:hidden;border-radius:14px}
+.gal img{transition:transform .6s var(--ease)}
+.gal figure:hover img{transform:scale(1.05)}
+
+button{transition:transform .2s var(--ease),box-shadow .25s,filter .25s}
+button:hover{transform:translateY(-1px);filter:brightness(1.07);box-shadow:0 6px 16px rgba(232,89,12,.3)}
+button:active{transform:scale(.97)}
+button.ghost:hover,.chip:hover,.del:hover{box-shadow:none}
+
+input,select,textarea{transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 4px color-mix(in srgb,var(--sky) 20%,transparent)}
+
+#chart .dot{transition:r .2s var(--ease)}
+#chart .dot:hover{r:9}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>

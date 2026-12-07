@@ -56,10 +56,17 @@
     "x": "Sicherheitslücke im Code geschlossen, die es potenziellen Angreifern ermöglichen würde, auf ein GitHub-Token zuzugreifen. Der Zugriff auf dieses Token erlaubt das Lesen und Ändern von Dateien im Repository."
   },
   {
+    "id": 1593553748975,
+    "v": "Galeriewebsite v1.0",
+    "d": "2026-12-05",
+    "t": "new",
+    "x": "Initial Release der Galeriewebsite. Erreichbar über den Header auf der Hauptwebsite."
+  },
+  {
     "id": 1393553748975,
-    "v": "Changelog Website v1.3",
+    "v": "Changelog Website v1.3.1, Hauptwebsite v1.2.1, Galeriewebsite v1.0.1",
     "d": "2026-12-07",
-    "t": "imp",
-    "x": "Sicherheitslücke im Code geschlossen, die es potenziellen Angreifern ermöglichen würde, auf ein GitHub-Token zuzugreifen. Der Zugriff auf dieses Token erlaubt das Lesen und Ändern von Dateien im Repository."
+    "t": "new",
+    "x": "Animationen beim Hovern mit dem Mauszeiger auf allen Seiten."
   }
 ]

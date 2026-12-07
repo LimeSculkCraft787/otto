@@ -72,9 +72,13 @@ section:hover h2::after{width:88px}
 nav{backdrop-filter:blur(10px);background:color-mix(in srgb,var(--card) 85%,transparent)}
 nav a{transition:background .25s,transform .25s var(--ease)}
 nav a:hover{background:var(--line);transform:translateY(-1px)}
-
-.card,.tl li,figure{position:relative;box-shadow:var(--shadow);transition:transform .5s var(--ease),box-shadow .5s var(--ease);will-change:transform}
-.grid .card:hover,.tl li:hover,figure:hover{transform:translateY(-4px);box-shadow:var(--shadow-h)}
+.card,.tl li,figure{position:relative;box-shadow:none;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.grid .card:hover,.tl li:hover,figure:hover{
+  transform:translateY(-2px);
+  border-color:var(--sky);
+  box-shadow:0 4px 12px color-mix(in srgb,var(--sky) 15%,transparent);
+}
+.grid .card:hover h3,.tl li:hover .ver{color:var(--sky);transition:color .2s ease}
 .grid .card::after,.tl li::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px}
 
 .gal figure{overflow:hidden;border-radius:14px}

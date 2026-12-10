@@ -120,7 +120,7 @@
     "v": "Changelog Website v1.5",
     "d": "2026-12-10",
     "t": "imp",
-    "x": "Einträge unterstützen jetzt Markdown-Formatierung.\n- \\- Text ☞ Auflistung\n- \\*Fetter Text\\* ☞ **Fetter Text**\n- \\*Kursiver Text\\* ☞ *Kursiver Text*\n- \\~~Durchgestrichener Text\\~~ ☞ ~~Durchgestrichener Text~~",
+    "x": "Einträge unterstützen jetzt Markdown-Formatierung.\n- \\- Text ☞ Auflistung\n- \\*Fetter Text\\* ☞ **Fetter Text**\n- \\*Kursiver Text\\* ☞ *Kursiver Text*\n- \\~\\~Durchgestrichener Text\\~\\~ ☞ ~~Durchgestrichener Text~~",
     "highlight": true
   }
 ]

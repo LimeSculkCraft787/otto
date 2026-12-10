@@ -183,14 +183,19 @@ async function commit(change,message){
 function renderMarkdown(source) {
   let text = String(source ?? "");
 
-  // Escape HTML first to prevent embedded markup or scripts.
   text = text
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
 
-  text = text.replace(/\\([\\`*{}\[\]()#+\-.!_>])/g, "$1");
+  const escaped = [];
+  text = text.replace(/\\([\\`*{}\[\]()#+\-.!_>])/g, (_, char) => {
+    const placeholder = `\u0000${escaped.length}\u0000`;
+    escaped.push(char);
+    return placeholder;
+  });
 
+  // Danach alle bestehenden Markdown-Formatter ausführen.
   // Fenced code blocks
   text = text.replace(/```([\s\S]*?)```/g,
     (_, code) => `<pre><code>${code.trim()}</code></pre>`);
@@ -233,6 +238,12 @@ function renderMarkdown(source) {
   // Paragraph line breaks
   text = text.replace(/\n{2,}/g, "</p><p>");
   text = text.replace(/\n/g, "<br>");
+  return `<p>${text}</p>`;
+
+  escaped.forEach((char, index) => {
+    text = text.replace(`\u0000${index}\u0000`, char);
+  });
+
   return `<p>${text}</p>`;
 }
 

@@ -188,22 +188,32 @@ function renderMarkdown(source) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
 
-  // Escaptes Zeichen in HTML schützen
-  text = text.replace(/\\([\\`*{}\[\]()#+\-.!_>])/g, (_, char) => {
-    return `&#${char.charCodeAt(0)};`;
+  const escaped = [];
+  text = text.replace(/\\([\\`*{}\[\]()#+\-.!_>~])/g, (_, char) => {
+    const placeholder = `\uE000${escaped.length}\uE001`;
+    escaped.push(char);
+    return placeholder;
   });
 
-  // Markdown NICHT auf escapten Inhalt anwenden
   text = text.replace(/```([\s\S]*?)```/g,
     (_, code) => `<pre><code>${code.trim()}</code></pre>`);
   text = text.replace(/^### (.+)$/gm, "<h3>$1</h3>");
   text = text.replace(/^## (.+)$/gm, "<h2>$1</h2>");
   text = text.replace(/^# (.+)$/gm, "<h1>$1</h1>");
-  text = text.replace(/^\&gt; (.+)$/gm, "<blockquote>$1</blockquote>");
+  text = text.replace(/&gt; (.+)$/gm, "<blockquote>$1</blockquote>");
   text = text.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   text = text.replace(/~~(.+?)~~/g, "<del>$1</del>");
   text = text.replace(/`([^`]+)`/g, "<code>$1</code>");
   text = text.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
+  text = text.replace(/\[([^\]]+)]\(([^)\s]+)\)/g, (_, label, url) =>
+    /^(https?:\/\/|\/|\.\.?\/)/i.test(url)
+      ? `<a href="${url}" rel="noopener noreferrer" target="_blank">${label}</a>`
+      : label
+  );
+
+  for (let i = 0; i < escaped.length; i++) {
+    text = text.replaceAll(`\uE000${i}\uE001`, escaped[i]);
+  }
 
   text = text.replace(/\n{2,}/g, "</p><p>");
   text = text.replace(/\n/g, "<br>");

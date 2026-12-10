@@ -188,62 +188,25 @@ function renderMarkdown(source) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
 
-  const escaped = [];
+  // Escaptes Zeichen in HTML schützen
   text = text.replace(/\\([\\`*{}\[\]()#+\-.!_>])/g, (_, char) => {
-    const placeholder = `\u0000${escaped.length}\u0000`;
-    escaped.push(char);
-    return placeholder;
+    return `&#${char.charCodeAt(0)};`;
   });
 
-  // Danach alle bestehenden Markdown-Formatter ausführen.
-  // Fenced code blocks
+  // Markdown NICHT auf escapten Inhalt anwenden
   text = text.replace(/```([\s\S]*?)```/g,
     (_, code) => `<pre><code>${code.trim()}</code></pre>`);
-
-  // Headings
   text = text.replace(/^### (.+)$/gm, "<h3>$1</h3>");
   text = text.replace(/^## (.+)$/gm, "<h2>$1</h2>");
   text = text.replace(/^# (.+)$/gm, "<h1>$1</h1>");
-
-  // Blockquotes
-  text = text.replace(/^&gt; (.+)$/gm, "<blockquote>$1</blockquote>");
-
-  // Inline formatting
+  text = text.replace(/^\&gt; (.+)$/gm, "<blockquote>$1</blockquote>");
   text = text.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   text = text.replace(/~~(.+?)~~/g, "<del>$1</del>");
   text = text.replace(/`([^`]+)`/g, "<code>$1</code>");
   text = text.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
 
-  // Links
-  text = text.replace(/\[([^\]]+)]\(([^)\s]+)\)/g, (_, label, url) => {
-    if (!/^(https?:\/\/|\/|\.\.?\/)/i.test(url)) return label;
-    return `<a href="${url}" rel="noopener noreferrer" target="_blank">${label}</a>`;
-  });
-
-  // Lists
-  text = text.replace(/(?:^[-*] .+(?:\n|$))+?/gm, block => {
-    const items = block.trim().split(/\n/)
-      .map(line => `<li>${line.replace(/^[-*] /, "")}</li>`)
-      .join("");
-    return `<ul>${items}</ul>`;
-  });
-
-  text = text.replace(/(?:^\d+\. .+(?:\n|$))+?/gm, block => {
-    const items = block.trim().split(/\n/)
-      .map(line => `<li>${line.replace(/^\d+\.\s*/, "")}</li>`)
-      .join("");
-    return `<ol>${items}</ol>`;
-  });
-
-  // Paragraph line breaks
   text = text.replace(/\n{2,}/g, "</p><p>");
   text = text.replace(/\n/g, "<br>");
-  return `<p>${text}</p>`;
-
-  escaped.forEach((char, index) => {
-    text = text.replace(`\u0000${index}\u0000`, char);
-  });
-
   return `<p>${text}</p>`;
 }
 

@@ -40,14 +40,16 @@
     "v": "Hauptwebsite v1.0",
     "d": "2026-12-01",
     "t": "new",
-    "x": "Initial Release der Hauptwebsite zum Projekt Otto"
+    "x": "Initial Release der Hauptwebsite zum Projekt Otto",
+    "highlight": true
   },
   {
     "id": 1796130773512,
     "v": "Changelog Website v1.0",
     "d": "2026-12-01",
     "t": "new",
-    "x": "Initial Release der Changelog-Website"
+    "x": "Initial Release der Changelog-Website",
+    "highlight": true
   },
   {
     "id": 1796131246413,

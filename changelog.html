@@ -189,6 +189,8 @@ function renderMarkdown(source) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
 
+  text = text.replace(/\\([\\`*{}\[\]()#+\-.!_>])/g, "$1");
+
   // Fenced code blocks
   text = text.replace(/```([\s\S]*?)```/g,
     (_, code) => `<pre><code>${code.trim()}</code></pre>`);

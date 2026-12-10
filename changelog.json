@@ -120,7 +120,11 @@
     "v": "Changelog Website v1.5",
     "d": "2026-12-10",
     "t": "imp",
-    "x": "Einträge unterstützen jetzt Markdown Formatting. - Markdown  Result",
+    "x": "Einträge unterstützen jetzt Markdown Formatting. 
+          - Markdown  Result
+          - ```**text**```	**Bold**
+          - ```*text*```	*Italic*
+          - ```~~text~~```	~~Strikethrough~~",
     "highlight": true
   }
 ]

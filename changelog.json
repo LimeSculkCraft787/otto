@@ -33,7 +33,7 @@
     "v": "Erste Versuche mit dem 3D-Drucker und Styrodur",
     "d": "2026-09-11",
     "t": "rem",
-    "x": "Wir werden die Methode mit 3-D-Drucker und Styrodur nicht weiter verfolgen. Gleichwohl haben die Versuche haben uns geholfen, da wir herausfinden konnten, dass diese Methode nicht für unser Projekt geeignet ist."
+    "x": "Wir werden die Methode mit 3-D-Drucker und Styrodur nicht weiter verfolgen. Gleichwohl haben die Versuche haben uns geholfen, da wir herausfinden konnten, dass diese Methode nicht für unser Projekt geeignet ist. Wir werden nach anderen Möglichkeiten zum Bauen suchen."
   },
   {
     "id": 1796130738347,
@@ -113,6 +113,14 @@
     "d": "2026-12-10",
     "t": "imp",
     "x": "Wichtige Einträge können jetzt gehighlighted (hervorgehoben) werden, wie dieser.",
+    "highlight": true
+  },
+  {
+    "id": 1512349948976,
+    "v": "Changelog Website v1.5",
+    "d": "2026-12-10",
+    "t": "imp",
+    "x": "Einträge unterstützen jetzt Markdown Formatting. - Markdown  Result",
     "highlight": true
   }
 ]

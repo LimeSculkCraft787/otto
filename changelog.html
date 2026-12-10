@@ -179,7 +179,61 @@ async function commit(change,message){
   if(!p.ok)throw new Error(p.status===401||p.status===403?"Keine Schreibrechte – Token prüfen.":p.status===409||p.status===422?"Konflikt – bitte nochmal versuchen.":"GitHub-Fehler "+p.status);
   return list;
 }
-  
+
+function renderMarkdown(source) {
+  let text = String(source ?? "");
+
+  // Escape HTML first to prevent embedded markup or scripts.
+  text = text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+
+  // Fenced code blocks
+  text = text.replace(/```([\s\S]*?)```/g,
+    (_, code) => `<pre><code>${code.trim()}</code></pre>`);
+
+  // Headings
+  text = text.replace(/^### (.+)$/gm, "<h3>$1</h3>");
+  text = text.replace(/^## (.+)$/gm, "<h2>$1</h2>");
+  text = text.replace(/^# (.+)$/gm, "<h1>$1</h1>");
+
+  // Blockquotes
+  text = text.replace(/^&gt; (.+)$/gm, "<blockquote>$1</blockquote>");
+
+  // Inline formatting
+  text = text.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  text = text.replace(/~~(.+?)~~/g, "<del>$1</del>");
+  text = text.replace(/`([^`]+)`/g, "<code>$1</code>");
+  text = text.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
+
+  // Links
+  text = text.replace(/\[([^\]]+)]\(([^)\s]+)\)/g, (_, label, url) => {
+    if (!/^(https?:\/\/|\/|\.\.?\/)/i.test(url)) return label;
+    return `<a href="${url}" rel="noopener noreferrer" target="_blank">${label}</a>`;
+  });
+
+  // Lists
+  text = text.replace(/(?:^[-*] .+(?:\n|$))+?/gm, block => {
+    const items = block.trim().split(/\n/)
+      .map(line => `<li>${line.replace(/^[-*] /, "")}</li>`)
+      .join("");
+    return `<ul>${items}</ul>`;
+  });
+
+  text = text.replace(/(?:^\d+\. .+(?:\n|$))+?/gm, block => {
+    const items = block.trim().split(/\n/)
+      .map(line => `<li>${line.replace(/^\d+\.\s*/, "")}</li>`)
+      .join("");
+    return `<ol>${items}</ol>`;
+  });
+
+  // Paragraph line breaks
+  text = text.replace(/\n{2,}/g, "</p><p>");
+  text = text.replace(/\n/g, "<br>");
+  return `<p>${text}</p>`;
+}
+
 function ui(){$("login").hidden=!!token;$("editor").hidden=!token;render()}
 function render(){
   const fb=$("filters");fb.innerHTML="";
@@ -206,7 +260,9 @@ function render(){
         try{items=await commit(l=>l.filter(o=>o.id!==i.id),"Changelog: "+i.v+" gelöscht");render();msg("Gelöscht.")}
         catch(e){msg(e.message,1)}};
       top.appendChild(x)}
-    const p=document.createElement("p");p.className="txt";p.textContent=i.x;
+const p=document.createElement("p");
+p.className="txt";
+p.innerHTML=renderMarkdown(i.x);
     li.append(top,p);ul.appendChild(li)});
 }
 $("in").onclick=async()=>{

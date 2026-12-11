@@ -63,7 +63,7 @@
     "v": "Changelog Website v1.2",
     "d": "2026-12-01",
     "t": "imp",
-    "x": "Die Changelogs werden nun **global angezeigt, nicht nur Client-Side. Außerdem benötigt das Veröffentlichen von Einträgen jetzt eine Anmeldung per Token."
+    "x": "Die Changelogs werden nun **global** angezeigt, nicht nur im eigenen Browser. Außerdem benötigt das Veröffentlichen von Einträgen jetzt eine **Anmeldung** per Token."
   },
   {
     "id": 1796156855741,

@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Changelog – Projekt Otto</title>
 <style>
-:root{--bg:#f6f9fc;--card:#fff;--text:#14212e;--muted:#5a6b7b;--accent:#e8590c;--sky:#1c7ed6;--line:#dbe4ec;--new:#2f9e44;--imp:#1c7ed6;--fix:#e8590c;--rem:#c92a2a;
+:root{--bg:#f6f9fc;--card:#fff;--text:#14212e;--muted:#5a6b7b;--accent:#e8590c;--sky:#1c7ed6;--line:#dbe4ec;--new:#2f9e44;--imp:#1c7ed6;--fix:#e8590c;--rem:#c92a2a;--tst:#7950f2;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1720;--card:#18232f;--text:#e8eef4;--muted:#9fb0c0;--accent:#ff8c42;--sky:#5aa9f0;--line:#2a3a4a;--new:#51cf66;--imp:#5aa9f0;--fix:#ff8c42;--rem:#ff6b6b;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1720;--card:#18232f;--text:#e8eef4;--muted:#9fb0c0;--accent:#ff8c42;--sky:#5aa9f0;--line:#2a3a4a;--new:#51cf66;--imp:#5aa9f0;--fix:#ff8c42;--rem:#ff6b6b;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1720;--card:#18232f;--text:#e8eef4;--muted:#9fb0c0;--accent:#ff8c42;--sky:#5aa9f0;--line:#2a3a4a;--new:#51cf66;--imp:#5aa9f0;--fix:#ff8c42;--rem:#ff6b6b;--tst:#9775fa;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1720;--card:#18232f;--text:#e8eef4;--muted:#9fb0c0;--accent:#ff8c42;--sky:#5aa9f0;--line:#2a3a4a;--new:#51cf66;--imp:#5aa9f0;--fix:#ff8c42;--rem:#ff6b6b;--tst:#9775fa;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
 header{background:linear-gradient(160deg,#1c7ed6,#0b3d6e);color:#fff;text-align:center;padding:44px 20px 36px}
@@ -140,7 +140,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sky);box
 <div><label for="v">Version / Titel</label><input id="v" required maxlength="40" placeholder="z. B. v0.3"></div>
 <div><label for="d">Datum</label><input id="d" type="date" required></div>
 <div class="full"><label for="t">Art der Änderung</label>
-<select id="t"><option value="new">Neu</option><option value="imp">Verbessert</option><option value="fix">Behoben</option><option value="rem">Entfernt</option></select></div>
+<select id="t"><option value="new">Neu</option><option value="imp">Verbessert</option><option value="fix">Behoben</option><option value="rem">Entfernt</option><option value="tst">Test</option></select></div>
 <div class="full"><label for="x">Beschreibung</label><textarea id="x" required maxlength="1000" placeholder="Was wurde geändert?"></textarea></div>
 <div class="full tools"><button type="submit" id="save">Eintrag veröffentlichen</button><button type="button" class="ghost" id="out">Abmelden</button></div>
 </form>
@@ -152,7 +152,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sky);box
 <script>
 const OWNER="LimeSculkCraft787",REPO="otto",PATH="changelog.json";
 const API="https://api.github.com/repos/"+OWNER+"/"+REPO;
-const TYPES={new:"Neu",imp:"Verbessert",fix:"Behoben",rem:"Entfernt"};
+const TYPES={new:"Neu",imp:"Verbessert",fix:"Behoben",rem:"Entfernt",tst:"Test"};
 const $=id=>document.getElementById(id);
 let items=[],filter="all",armed=null,token="";
 try{token=sessionStorage.getItem("gh-token")||""}catch(e){}

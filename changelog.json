@@ -121,6 +121,14 @@
     "d": "2026-12-10",
     "t": "imp",
     "x": "Einträge unterstützen jetzt Markdown-Formatierung.\n- \\- Text ☞ Auflistung\n- \\*Fetter Text\\* ☞ **Fetter Text**\n- \\*Kursiver Text\\* ☞ *Kursiver Text*\n- \\~\\~Durchgestrichener Text\\~\\~ ☞ ~~Durchgestrichener Text~~\n \\# Überschrift ☞ # Überschrift",
-    "highlight": true
+    "highlight": false
+  },
+  {
+    "id": 1512349538676,
+    "v": "Testweise Installation des Höhen- und Seitenleitwerks und des Flügels",
+    "d": "2026-12-11",
+    "t": "tst",
+    "x": "Wir wollten ausprobieren, wo wir die Bauteile platzieren müssen und einen Testflug durchführen",
+    "highlight": false
   }
 ]

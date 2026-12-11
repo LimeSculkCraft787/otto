@@ -130,5 +130,13 @@
     "t": "tst",
     "x": "Wir wollten ausprobieren, wo wir die Bauteile platzieren müssen und einen **Testflug** durchführen. Der Testflug war semi-erfolgreich: Beim Aufkommen wurde die Nase etwas **beschädigt**.",
     "highlight": false
+  },
+  {
+    "id": 1598654938606,
+    "v": "Installation eines Servomotors zum Höhenruder",
+    "d": "2026-12-11",
+    "t": "new",
+    "x": "Wir haben einen Servomotor an der Außenhülle befestigt und ihn mit einem Kupferstab und einem kleinen Holz am Höhenruder befestigt.",
+    "highlight": false
   }
 ]

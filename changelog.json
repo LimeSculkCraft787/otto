@@ -56,21 +56,21 @@
     "v": "Changelog Website v1.1",
     "d": "2026-12-01",
     "t": "new",
-    "x": "Die Changelogs können nun auch über [[limesculkcraft787.github.io/otto/cl]] besucht werden."
+    "x": "Die Changelogs können nun auch über [limesculkcraft787.github.io/otto/cl](limesculkcraft787.github.io/otto/cl) besucht werden."
   },
   {
     "id": 1796131271768,
     "v": "Changelog Website v1.2",
     "d": "2026-12-01",
     "t": "imp",
-    "x": "Die Changelogs werden nun global angezeigt, nicht nur Client-Side. Außerdem benötigt das Veröffentlichen von Einträgen jetzt eine Anmeldung per Token."
+    "x": "Die Changelogs werden nun **global angezeigt, nicht nur Client-Side. Außerdem benötigt das Veröffentlichen von Einträgen jetzt eine Anmeldung per Token."
   },
   {
     "id": 1796156855741,
     "v": "Hauptwebsite v1.1",
     "d": "2026-12-01",
     "t": "new",
-    "x": "Gleitflug-Diagramm eingebaut. Momentan noch Beispielwerte."
+    "x": "**Gleitflug-Diagramm** eingebaut. Momentan noch Beispielwerte."
   },
   {
     "id": 1796130738347,
@@ -84,21 +84,21 @@
     "v": "Rumpf weiterbauen",
     "d": "2026-12-04",
     "t": "imp",
-    "x": "Der Rumpf wurde stromlinienförmiger zugeschnitten, etwas mehr verkleidet und verklebt."
+    "x": "Der **Rumpf** wurde stromlinienförmiger zugeschnitten, etwas mehr verkleidet und verklebt."
   },
   {
     "id": 1796443748545,
     "v": "Changelog Website v1.3",
     "d": "2026-12-06",
     "t": "imp",
-    "x": "Sicherheitslücke im Code geschlossen, die es potenziellen Angreifern ermöglichen würde, auf ein GitHub-Token zuzugreifen. Der Zugriff auf dieses Token erlaubt das Lesen und Ändern von Dateien im Repository."
+    "x": "**Sicherheitslücke** im Code geschlossen, die es potenziellen **Angreifern** ermöglichen würde, auf ein GitHub-Token zuzugreifen. Der Zugriff auf dieses Token erlaubt das Lesen und Ändern von Dateien im Repository."
   },
   {
     "id": 1593553748975,
     "v": "Galeriewebsite v1.0",
     "d": "2026-12-05",
     "t": "new",
-    "x": "Initial Release der Galeriewebsite. Erreichbar über den Header auf der Hauptwebsite."
+    "x": "Initial Release der **Galeriewebsite**. Erreichbar über den Header auf der Hauptwebsite."
   },
   {
     "id": 1593553748976,
@@ -112,7 +112,7 @@
     "v": "Changelog Website v1.4",
     "d": "2026-12-10",
     "t": "imp",
-    "x": "Wichtige Einträge können jetzt **gehighlighted** (hervorgehoben) werden, wie dieser.",
+    "x": "Wichtige **Einträge** können jetzt **gehighlighted** (hervorgehoben) werden, wie dieser.",
     "highlight": true
   },
   {
@@ -120,7 +120,7 @@
     "v": "Changelog Website v1.5",
     "d": "2026-12-10",
     "t": "imp",
-    "x": "Einträge unterstützen jetzt Markdown-Formatierung.\n- \\- Text ☞ Auflistung\n- \\*Fetter Text\\* ☞ **Fetter Text**\n- \\*Kursiver Text\\* ☞ *Kursiver Text*\n- \\~\\~Durchgestrichener Text\\~\\~ ☞ ~~Durchgestrichener Text~~\n \\# Überschrift ☞ # Überschrift",
+    "x": "**Einträge** unterstützen jetzt Markdown-Formatierung.\n- \\- Text ☞ Auflistung\n- \\*Fetter Text\\* ☞ **Fetter Text**\n- \\*Kursiver Text\\* ☞ *Kursiver Text*\n- \\~\\~Durchgestrichener Text\\~\\~ ☞ ~~Durchgestrichener Text~~\n \\# Überschrift ☞ # Überschrift",
     "highlight": false
   },
   {
@@ -128,7 +128,7 @@
     "v": "Testweise Installation des Höhen- und Seitenleitwerks und des Flügels",
     "d": "2026-12-11",
     "t": "tst",
-    "x": "Wir wollten ausprobieren, wo wir die Bauteile platzieren müssen und einen Testflug durchführen. Der Testflug war semi-erfolgreich: Beim Aufkommen wurde die Nase etwas beschädigt.",
+    "x": "Wir wollten ausprobieren, wo wir die Bauteile platzieren müssen und einen **Testflug** durchführen. Der Testflug war semi-erfolgreich: Beim Aufkommen wurde die Nase etwas **beschädigt**.",
     "highlight": false
   }
 ]

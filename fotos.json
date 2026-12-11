@@ -8,5 +8,15 @@
     "datei": "bilder/body.png",
     "caption": "Der zugeschnittene Rumpf",
     "datum": "2026-12-04"
+  },
+  {
+    "datei": "bilder/plane1.png",
+    "caption": "Der Rumpf mit testweise befestigtem Flügel sowie Höhen- und Seitenleitwerk",
+    "datum": "2026-12-11"
+  },
+  {
+    "datei": "bilder/testflight1.png",
+    "caption": "Der Aufprall unseres Flugzeugs beim Testflug",
+    "datum": "2026-12-11"
   }
 ]

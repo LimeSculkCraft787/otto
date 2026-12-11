@@ -56,7 +56,7 @@
     "v": "Changelog Website v1.1",
     "d": "2026-12-01",
     "t": "new",
-    "x": "Die Changelogs können nun auch über ```limesculkcraft787.github.io/otto/cl``` besucht werden."
+    "x": "Die Changelogs können nun auch über [[limesculkcraft787.github.io/otto/cl]] besucht werden."
   },
   {
     "id": 1796131271768,
@@ -105,14 +105,14 @@
     "v": "Changelog Website v1.3.1, Hauptwebsite v1.2.1, Galeriewebsite v1.0.1",
     "d": "2026-12-07",
     "t": "new",
-    "x": "Animationen beim Hovern mit dem Mauszeiger auf allen Seiten."
+    "x": "**Animationen** beim Hovern mit dem Mauszeiger auf allen Seiten."
   },
   {
     "id": 1512345648976,
     "v": "Changelog Website v1.4",
     "d": "2026-12-10",
     "t": "imp",
-    "x": "Wichtige Einträge können jetzt gehighlighted (hervorgehoben) werden, wie dieser.",
+    "x": "Wichtige Einträge können jetzt **gehighlighted** (hervorgehoben) werden, wie dieser.",
     "highlight": true
   },
   {
@@ -128,7 +128,7 @@
     "v": "Testweise Installation des Höhen- und Seitenleitwerks und des Flügels",
     "d": "2026-12-11",
     "t": "tst",
-    "x": "Wir wollten ausprobieren, wo wir die Bauteile platzieren müssen und einen Testflug durchführen",
+    "x": "Wir wollten ausprobieren, wo wir die Bauteile platzieren müssen und einen Testflug durchführen. Der Testflug war semi-erfolgreich. ",
     "highlight": false
   }
 ]

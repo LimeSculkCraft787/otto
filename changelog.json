@@ -138,5 +138,13 @@
     "t": "new",
     "x": "Wir haben einen Servomotor an der Außenhülle befestigt und ihn mit einem Kupferstab und einem kleinen Holz am Höhenruder befestigt.",
     "highlight": false
+  },
+  {
+    "id": 1598654128606,
+    "v": "Installation eines Servomotors zum Höhenruder",
+    "d": "2026-15-11",
+    "t": "imp",
+    "x": "Wir haben den Servomotor von der Außenhülle in das **Rumpfinnere** verlegt. Dadurch wird der **Luftwiederstand** veringert und das Gewicht **gleichmäßiger** verteilt.",
+    "highlight": false
   }
 ]

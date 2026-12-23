@@ -1,0 +1,156 @@
+:root{
+  --christmas-red:#c92a2a;
+  --christmas-red-dark:#9e1f26;
+  --christmas-green:#176b45;
+  --christmas-green-dark:#0e4a32;
+  --christmas-gold:#f4c95d;
+  --christmas-snow:#fffaf2;
+  --christmas-accent:#c92a2a;
+}
+body{
+  background:
+    radial-gradient(circle at 12px 12px, rgba(255,255,255,.78) 2px, transparent 2.5px) 0 0/48px 48px,
+    linear-gradient(145deg, #fdfaf3 0%, #eef7f2 100%) !important;
+}
+:root[data-theme="dark"] body{
+  background:
+    radial-gradient(circle at 12px 12px, rgba(255,255,255,.09) 2px, transparent 2.5px) 0 0/48px 48px,
+    linear-gradient(145deg, #101e1a 0%, #17261f 100%) !important;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) body{
+    background:
+      radial-gradient(circle at 12px 12px, rgba(255,255,255,.09) 2px, transparent 2.5px) 0 0/48px 48px,
+      linear-gradient(145deg, #101e1a 0%, #17261f 100%) !important;
+  }
+}
+header{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255,255,255,.34) 0 2px, transparent 3px),
+    radial-gradient(circle at 76% 28%, rgba(255,255,255,.24) 0 2px, transparent 3px),
+    linear-gradient(135deg, var(--christmas-green-dark), var(--christmas-green) 58%, #23845a) !important;
+  border-bottom:6px solid var(--christmas-red);
+  box-shadow:0 8px 24px rgba(158,31,38,.12);
+}
+header::before{
+  content:"";
+  position:absolute;
+  left:-5%;
+  right:-5%;
+  bottom:-14px;
+  height:28px;
+  background:
+    radial-gradient(18px 12px at 18px 4px, var(--christmas-snow) 98%, transparent),
+    radial-gradient(22px 14px at 52px 7px, var(--christmas-snow) 98%, transparent),
+    radial-gradient(16px 10px at 84px 3px, var(--christmas-snow) 98%, transparent);
+  background-size:98px 24px;
+  opacity:.95;
+}
+header h1, header p{
+  text-shadow:0 2px 10px rgba(0,0,0,.22);
+}
+nav{
+  border-bottom-color:rgba(201,42,42,.22) !important;
+  box-shadow:0 4px 18px rgba(14,74,50,.08);
+}
+nav a{
+  border:1px solid transparent;
+}
+nav a:hover,
+nav a:focus-visible{
+  color:var(--christmas-red-dark);
+  background:#fff4f0 !important;
+  border-color:rgba(201,42,42,.16);
+}
+h2{
+  color:var(--christmas-green-dark);
+  border-left-color:var(--christmas-red) !important;
+}
+:root[data-theme="dark"] h2,
+:root:not([data-theme="light"]) h2{
+  color:#a9dfbd;
+}
+h2::after{
+  background:linear-gradient(90deg, var(--christmas-red), var(--christmas-gold)) !important;
+}
+.card,
+.tl li,
+figure{
+  border-color:rgba(23,107,69,.18) !important;
+  box-shadow:0 5px 18px rgba(14,74,50,.07) !important;
+}
+.grid .card:hover,
+.tl li:hover,
+figure:hover{
+  border-color:var(--christmas-gold) !important;
+  box-shadow:0 8px 24px rgba(201,42,42,.12) !important;
+}
+.big,
+.tl b,
+.ver{
+  color:var(--christmas-red) !important;
+}
+.tl li::before,
+.tl li.highlight::before{
+  background:var(--christmas-red) !important;
+  box-shadow:0 0 0 3px #f7dfe0;
+}
+button,
+.badge,
+.chip.on{
+  background:var(--christmas-red) !important;
+  color:#fff !important;
+}
+button.ghost,
+button.del,
+.chip{
+  background:var(--line) !important;
+  color:var(--text) !important;
+}
+input:focus,
+select:focus,
+textarea:focus{
+  border-color:var(--christmas-green) !important;
+  box-shadow:0 0 0 4px rgba(23,107,69,.16) !important;
+}
+.bar i,
+#chart .ln,
+#chart .dot{
+  background:var(--christmas-red) !important;
+  stroke:var(--christmas-red);
+  fill:var(--christmas-red);
+}
+footer{
+  border-top-color:rgba(201,42,42,.18);
+  background:rgba(255,250,242,.55);
+}
+:root[data-theme="dark"] footer,
+:root:not([data-theme="light"]) footer{
+  background:rgba(14,74,50,.12);
+}
+body::after{
+  content:"🎄";
+  position:fixed;
+  right:max(14px, env(safe-area-inset-right));
+  bottom:max(12px, env(safe-area-inset-bottom));
+  z-index:20;
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  border:1px solid rgba(201,42,42,.16);
+  border-radius:50%;
+  background:rgba(255,250,242,.94);
+  box-shadow:0 6px 18px rgba(14,74,50,.16);
+  font-size:23px;
+  pointer-events:none;
+}
+@media (max-width:520px){
+  header{border-bottom-width:4px}
+  body::after{width:38px;height:38px;font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  body::after{display:none}
+}

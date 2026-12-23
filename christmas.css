@@ -7,16 +7,19 @@
   --christmas-snow:#fffaf2;
   --christmas-accent:#c92a2a;
 }
+
 body{
   background:
     radial-gradient(circle at 12px 12px, rgba(255,255,255,.78) 2px, transparent 2.5px) 0 0/48px 48px,
     linear-gradient(145deg, #fdfaf3 0%, #eef7f2 100%) !important;
 }
+
 :root[data-theme="dark"] body{
   background:
     radial-gradient(circle at 12px 12px, rgba(255,255,255,.09) 2px, transparent 2.5px) 0 0/48px 48px,
     linear-gradient(145deg, #101e1a 0%, #17261f 100%) !important;
 }
+
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) body{
     background:
@@ -24,6 +27,7 @@ body{
       linear-gradient(145deg, #101e1a 0%, #17261f 100%) !important;
   }
 }
+
 header{
   position:relative;
   overflow:hidden;
@@ -34,6 +38,7 @@ header{
   border-bottom:6px solid var(--christmas-red);
   box-shadow:0 8px 24px rgba(158,31,38,.12);
 }
+
 header::before{
   content:"";
   position:absolute;
@@ -48,73 +53,88 @@ header::before{
   background-size:98px 24px;
   opacity:.95;
 }
+
 header h1, header p{
   text-shadow:0 2px 10px rgba(0,0,0,.22);
 }
+
 nav{
   border-bottom-color:rgba(201,42,42,.22) !important;
   box-shadow:0 4px 18px rgba(14,74,50,.08);
 }
+
 nav a{
   border:1px solid transparent;
 }
+
 nav a:hover,
 nav a:focus-visible{
   color:var(--christmas-red-dark);
   background:#fff4f0 !important;
   border-color:rgba(201,42,42,.16);
 }
+
 h2{
   color:var(--christmas-green-dark);
   border-left-color:var(--christmas-red) !important;
 }
+
 :root[data-theme="dark"] h2,
 :root:not([data-theme="light"]) h2{
   color:#a9dfbd;
 }
+
 h2::after{
   background:linear-gradient(90deg, var(--christmas-red), var(--christmas-gold)) !important;
 }
+
 .card,
 .tl li,
 figure{
   border-color:rgba(23,107,69,.18) !important;
   box-shadow:0 5px 18px rgba(14,74,50,.07) !important;
 }
+
 .grid .card:hover,
 .tl li:hover,
 figure:hover{
   border-color:var(--christmas-gold) !important;
   box-shadow:0 8px 24px rgba(201,42,42,.12) !important;
 }
+
 .big,
 .tl b,
 .ver{
   color:var(--christmas-red) !important;
 }
+
 .tl li::before,
 .tl li.highlight::before{
   background:var(--christmas-red) !important;
   box-shadow:0 0 0 3px #f7dfe0;
 }
+
 button,
 .badge,
 .chip.on{
   background:var(--christmas-red) !important;
   color:#fff !important;
 }
+
 button.ghost,
 button.del,
 .chip{
   background:var(--line) !important;
   color:var(--text) !important;
 }
+
 input:focus,
 select:focus,
 textarea:focus{
   border-color:var(--christmas-green) !important;
   box-shadow:0 0 0 4px rgba(23,107,69,.16) !important;
 }
+
 .bar i,
 #chart .ln,
 #chart .dot{
@@ -122,14 +142,17 @@ textarea:focus{
   stroke:var(--christmas-red);
   fill:var(--christmas-red);
 }
+
 footer{
   border-top-color:rgba(201,42,42,.18);
   background:rgba(255,250,242,.55);
 }
+
 :root[data-theme="dark"] footer,
 :root:not([data-theme="light"]) footer{
   background:rgba(14,74,50,.12);
 }
+
 body::after{
   content:"🎄";
   position:fixed;
@@ -147,10 +170,27 @@ body::after{
   font-size:23px;
   pointer-events:none;
 }
+
 @media (max-width:520px){
   header{border-bottom-width:4px}
   body::after{width:38px;height:38px;font-size:20px}
 }
+
 @media (prefers-reduced-motion:reduce){
   body::after{display:none}
+}
+
+.christmas-greeting{
+  display:inline-block;
+  margin:10px auto 0;
+  padding:5px 14px;
+  border:1px solid rgba(244,201,93,.55);
+  border-radius:999px;
+  background:rgba(255,250,242,.14);
+  color:#fff5cc;
+  font-size:clamp(.9rem,2.5vw,1.05rem);
+  font-weight:800;
+  letter-spacing:.04em;
+  text-transform:none;
+  box-shadow:0 4px 14px rgba(0,0,0,.12);
 }
